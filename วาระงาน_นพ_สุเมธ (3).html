@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>วาระงาน นพ.สุเมธ แสงอ่อน</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Tahoma,'TH Sarabun New','Noto Sans Thai',Arial,sans-serif;background:#EFF6FF;font-size:16px;line-height:1.6;min-height:100vh}
+:root{
+  --sky:#0EA5E9;--sky-lt:#E0F2FE;--sky-dk:#0369A1;
+  --mint:#10B981;--mint-lt:#D1FAE5;--mint-dk:#065F46;
+  --rose:#F43F5E;--rose-lt:#FFE4E6;
+  --slate:#64748B;--slate-lt:#F1F5F9;--slate-dk:#1E293B;
+  --done:#10B981;--done-lt:#D1FAE5;--done-dk:#065F46;
+  --cancel:#EF4444;--cancel-lt:#FEE2E2;
+  --delay:#F59E0B;--delay-lt:#FEF3C7;--delay-dk:#78350F;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes todayPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,53,.4)}60%{box-shadow:0 0 0 6px rgba(255,107,53,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.wrap{max-width:860px;margin:0 auto;padding:14px 12px 90px}
+
+/* ── SETUP BANNER ── */
+.setup-banner{background:#FEF3C7;border:2px solid #F59E0B;border-radius:14px;padding:16px;margin-bottom:14px}
+.setup-banner h3{font-size:15px;font-weight:700;color:#78350F;margin-bottom:8px}
+.setup-banner p{font-size:13px;color:#92400E;line-height:1.6;margin-bottom:6px}
+.setup-banner ol{font-size:13px;color:#92400E;line-height:1.8;padding-left:20px}
+.setup-banner code{background:#FEF9C3;padding:2px 6px;border-radius:5px;font-family:monospace;font-size:12px;word-break:break-all}
+.url-input-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.url-inp{flex:1;font-size:13px;padding:10px 12px;border-radius:10px;border:2px solid #F59E0B;font-family:inherit;outline:none;min-width:200px}
+.url-inp:focus{border-color:#D97706}
+.btn-connect{font-size:13px;padding:10px 16px;border-radius:10px;border:none;background:#F59E0B;color:#fff;cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap}
+.btn-connect:active{opacity:.8}
+.setup-banner.connected{background:#D1FAE5;border-color:#10B981}
+.setup-banner.connected h3{color:#065F46}
+.setup-banner.connected p{color:#047857}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,#0EA5E9 0%,#0369A1 100%);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.hdr h1{font-size:18px;font-weight:700;color:#fff;line-height:1.4}
+.hdr p{font-size:13px;color:rgba(255,255,255,.85);margin-top:3px}
+.sync-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.sdot.green{background:#86EFAC}
+.sdot.yellow{background:#FCD34D}
+.sdot.red{background:#FCA5A5}
+.sdot.spin{border:2px solid rgba(255,255,255,.3);border-top-color:#fff;background:transparent;animation:spin .7s linear infinite}
+.sync-txt{font-size:12px;color:rgba(255,255,255,.85)}
+.btn-reload{font-size:11px;padding:4px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;font-family:inherit;font-weight:700;margin-left:auto}
+.btn-reload:active{background:rgba(255,255,255,.2)}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.sc{border-radius:13px;padding:12px 6px;text-align:center;color:#fff}
+.sc .v{font-size:26px;font-weight:700;line-height:1}
+.sc .l{font-size:11px;opacity:.85;margin-top:3px}
+.sc-sky{background:var(--sky)}.sc-done{background:var(--done)}.sc-delay{background:#F59E0B}.sc-cancel{background:var(--cancel)}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:3px;background:#CBD5E1;border-radius:12px;padding:4px;margin-bottom:14px;position:sticky;top:0;z-index:20}
+.tab{flex:1;padding:10px 4px;font-size:12px;font-weight:700;color:#475569;cursor:pointer;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;font-family:inherit;white-space:nowrap;transition:.15s}
+.tab.active{background:#fff;color:var(--sky-dk);box-shadow:0 1px 5px rgba(0,0,0,.12)}
+.tab svg{width:14px;height:14px;flex-shrink:0}
+.sec{display:none}.sec.active{display:block;animation:fadeUp .25s ease}
+
+/* ── CALENDAR ── */
+.cal-box{background:#fff;border-radius:15px;border:1.5px solid #E2E8F0;padding:14px;margin-bottom:14px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav h2{font-size:16px;font-weight:700;color:var(--slate-dk)}
+.cal-arrows{display:flex;gap:5px}
+.ab{width:36px;height:36px;border-radius:10px;border:1.5px solid #E2E8F0;background:#fff;color:var(--slate);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;font-family:inherit}
+.ab:active{background:var(--sky-lt)}
+.cleg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--slate)}
+.ld{width:11px;height:11px;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:2px}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{font-size:11px;font-weight:700;color:var(--slate);text-align:center;padding:4px 0}
+.cd{min-height:52px;border-radius:9px;padding:5px;cursor:pointer;border:1.5px solid transparent;background:#F8FAFC;position:relative;display:flex;flex-direction:column;transition:.12s}
+.cd:active{opacity:.65}
+.cd.oth .dn{color:#CBD5E1}.cd.oth .fl{display:none}
+.cd.sel:not(.td){background:var(--sky);border-color:var(--sky)}
+.cd.sel:not(.td) .dn{color:#fff;font-weight:700}
+.cd.sel:not(.td) .dot{background:rgba(255,255,255,.75)!important}
+.cd.sel:not(.td) .fl{color:rgba(255,255,255,.9)!important}
+.cd.td{background:#FF6B35;border:2px solid #E8521A;border-radius:11px;animation:todayPulse 2s ease-out .3s 3}
+.cd.td .dn,.cd.td .fl{color:#fff!important}
+.cd.td .dot{background:rgba(255,255,255,.85)!important}
+.cd.td::after{content:'วันนี้';position:absolute;bottom:2px;right:3px;font-size:8px;font-weight:700;color:rgba(255,255,255,.9)}
+.dn{font-size:12px;font-weight:700;color:var(--slate-dk)}
+.dots{display:flex;gap:2px;flex-wrap:wrap;margin-top:3px}
+.dot{width:6px;height:6px;border-radius:50%}
+/* ว่าง — มุมบนขวา */
+.fl{font-size:10px;font-weight:700;color:var(--mint);position:absolute;top:4px;right:5px;line-height:1}
+
+/* ── EVENTS ── */
+.ev-sec{background:#fff;border-radius:15px;border:1.5px solid #E2E8F0;padding:14px}
+.ev-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.ev-hdr h2{font-size:16px;font-weight:700;color:var(--slate-dk)}
+.btn-all{font-size:12px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--sky);color:var(--sky-dk);background:#fff;cursor:pointer;font-family:inherit;font-weight:700}
+.btn-all.active-all{background:var(--sky);color:#fff}
+.sel-tag{font-size:12px;font-weight:700;background:var(--sky-lt);color:var(--sky-dk);border-radius:999px;padding:4px 12px}
+.sel-tag.today{background:#FFEDD5;color:#C2410C}
+.srch-row{display:flex;gap:7px;margin-bottom:10px;flex-wrap:wrap}
+.srch-wrap{position:relative;flex:1;min-width:150px}
+.srch-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--slate);pointer-events:none}
+.srch-inp{width:100%;font-size:14px;padding:10px 11px 10px 33px;border-radius:10px;border:1.5px solid #E2E8F0;background:#F8FAFC;font-family:inherit;outline:none;-webkit-appearance:none}
+.srch-inp:focus{border-color:var(--sky);background:#fff}
+.flt-sel{font-size:13px;padding:10px 9px;border-radius:10px;border:1.5px solid #E2E8F0;background:#F8FAFC;font-family:inherit;outline:none;-webkit-appearance:none;max-width:180px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:12px;padding:7px 13px;border-radius:999px;border:1.5px solid #E2E8F0;background:#fff;color:var(--slate);cursor:pointer;font-weight:700;font-family:inherit}
+.chip.active{background:var(--sky);color:#fff;border-color:var(--sky)}
+.chip-done{border-color:var(--done);color:var(--done-dk)}.chip-done.active{background:var(--done);border-color:var(--done);color:#fff}
+.chip-delay{border-color:#F59E0B;color:var(--delay-dk)}.chip-delay.active{background:#F59E0B;border-color:#F59E0B;color:#fff}
+.chip-cancel{border-color:var(--cancel);color:#991B1B}.chip-cancel.active{background:var(--cancel);border-color:var(--cancel);color:#fff}
+.ev-sum{font-size:12px;color:var(--slate);margin-bottom:10px}
+.ev-cnt{background:var(--sky-lt);color:var(--sky-dk);border-radius:999px;padding:2px 9px;font-weight:700}
+
+/* DAY GROUP */
+.dg{margin-bottom:18px}
+.dg-hdr{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
+.dg-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.dg-txt{font-size:14px;font-weight:700;color:var(--slate-dk)}
+.dg-txt.today-txt{color:#FF6B35}
+.dg-cnt{font-size:11px;background:var(--sky-lt);color:var(--sky-dk);border-radius:999px;padding:2px 8px;font-weight:700}
+.dg-line{flex:1;height:1px;background:#E2E8F0;min-width:20px}
+
+/* CARD */
+.evc{display:flex;border-radius:13px;overflow:hidden;margin-bottom:10px;border:1.5px solid #E8F4FF;background:#fff}
+.evc.st-done{opacity:.68;border-color:#D1FAE5}
+.evc.st-cancel{opacity:.5;border-color:#FEE2E2}
+.evc.st-delay{border-color:#FEF3C7}
+.ea{width:6px;flex-shrink:0}
+.eb{padding:12px 14px;flex:1;min-width:0}
+.et{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.etit{font-size:15px;font-weight:700;color:var(--slate-dk);line-height:1.4;flex:1;min-width:0}
+.er{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.ubdg{font-size:10px;padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.tbdg{font-size:12px;color:var(--slate);white-space:nowrap}
+.stbdg{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;margin-top:4px}
+.st-p{background:var(--sky-lt);color:var(--sky-dk)}.st-d{background:var(--done-lt);color:var(--done-dk)}.st-l{background:#FEF3C7;color:var(--delay-dk)}.st-c{background:var(--cancel-lt);color:#991B1B}
+.sdtdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.mrows{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.mrow{display:flex;align-items:flex-start;gap:6px;font-size:13px;color:var(--slate);line-height:1.5}
+.acts{display:flex;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid #F1F5F9;flex-wrap:wrap;align-items:center}
+.b{font-size:12px;padding:7px 11px;border-radius:9px;border:1.5px solid #E2E8F0;background:#fff;cursor:pointer;color:var(--slate);font-family:inherit;display:inline-flex;align-items:center;gap:3px;font-weight:600}
+.b:active{opacity:.6}
+.b-done{border-color:var(--done);color:var(--done-dk)}.b-done.act{background:var(--done);color:#fff;border-color:var(--done)}
+.b-done:disabled{opacity:.22;cursor:not-allowed}
+.b-delay{border-color:#F59E0B;color:var(--delay-dk)}.b-delay.act{background:#F59E0B;color:#fff;border-color:#F59E0B}
+.b-cancel{border-color:var(--cancel);color:#991B1B}.b-cancel.act{background:var(--cancel);color:#fff;border-color:var(--cancel)}
+.b-del{border-color:#FECACA;color:var(--rose)}
+.hint{font-size:11px;color:var(--slate);opacity:.5;font-style:italic}
+
+/* WEEK */
+.wk-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px}
+.wk-nav h2{font-size:15px;font-weight:700;color:var(--slate-dk)}
+
+/* FORM */
+.fc{background:#fff;border-radius:15px;border:1.5px solid #E2E8F0;padding:16px}
+.fc h2{font-size:16px;font-weight:700;color:var(--slate-dk);margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.fld label{font-size:13px;font-weight:700;color:var(--slate)}
+.fld input,.fld textarea,.fld select{width:100%;font-size:15px;border-radius:10px;border:1.5px solid #E2E8F0;padding:11px 13px;background:#F8FAFC;color:var(--slate-dk);font-family:inherit;outline:none;-webkit-appearance:none}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--sky);background:#fff}
+.fld textarea{min-height:90px;resize:vertical}
+.urow{display:flex;gap:7px;align-items:flex-start}.urow select{flex:1}
+.nur{display:none;margin-top:7px;gap:6px;align-items:center}.nur.show{display:flex}
+.nui{flex:1;font-size:14px;border-radius:9px;border:1.5px solid #E2E8F0;padding:9px 11px;background:#F8FAFC;color:var(--slate-dk);font-family:inherit;outline:none;-webkit-appearance:none}
+.btn-au{font-size:12px;padding:9px 13px;border-radius:9px;border:none;background:var(--mint);color:#fff;cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap}
+.btn-nu{font-size:12px;padding:9px 11px;border-radius:9px;border:1.5px solid var(--mint);color:var(--mint);background:#fff;cursor:pointer;font-family:inherit;flex-shrink:0;font-weight:700}
+.ff{display:flex;gap:9px;margin-top:6px}
+.btn-cx{font-size:14px;padding:12px 16px;border-radius:11px;border:1.5px solid #E2E8F0;background:#fff;color:var(--slate);cursor:pointer;font-family:inherit;font-weight:700;flex:1}
+.btn-sv{font-size:14px;padding:12px 16px;border-radius:11px;border:none;background:var(--sky);color:#fff;cursor:pointer;font-family:inherit;font-weight:700;flex:2;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-sv:active,.btn-cx:active,.btn-sv:disabled{opacity:.7}
+
+.emp{text-align:center;padding:30px 12px;color:var(--slate)}
+.emp-icon{font-size:36px;margin-bottom:8px}
+.emp p{font-size:13px;opacity:.5}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;z-index:200;overflow-y:auto;background:rgba(15,23,42,.65)}
+.modal.open{display:block}
+.mbox{background:#fff;border-radius:15px;padding:16px;width:calc(100% - 24px);max-width:500px;margin:24px auto 48px}
+.mbox h2{font-size:16px;font-weight:700;color:var(--slate-dk);margin-bottom:14px}
+.mft{display:flex;justify-content:flex-end;gap:9px;margin-top:12px}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;font-size:13px;font-weight:700;padding:10px 20px;border-radius:999px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+
+/* LOADING */
+.lov{position:fixed;inset:0;background:rgba(239,246,255,.9);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.lov.hide{display:none}
+.spinner{width:42px;height:42px;border:4px solid #E2E8F0;border-top-color:var(--sky);border-radius:50%;animation:spin .7s linear infinite}
+.lov p{font-size:14px;font-weight:700;color:var(--sky-dk)}
+</style>
+</head>
+<body>
+
+<div class="lov" id="lov"><div class="spinner"></div><p>กำลังโหลดข้อมูล...</p></div>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="hdr">
+  <h1>📋 วาระงาน นพ.สุเมธ แสงอ่อน</h1>
+  <p>รองนายแพทย์สาธารณสุขจังหวัดอำนาจเจริญ</p>
+  <div class="sync-row">
+    <div class="sdot yellow" id="sdot"></div>
+    <span class="sync-txt" id="stxt">กำลังโหลด...</span>
+    <button class="btn-reload" onclick="loadData(true)">🔄 รีเฟรช</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats" id="stats"></div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab" id="tab-week" onclick="sw('week',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>สัปดาห์
+  </button>
+  <button class="tab active" id="tab-cal" onclick="sw('cal',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>ปฏิทิน &amp; วาระ
+  </button>
+  <button class="tab" id="tab-add" onclick="sw('add',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>เพิ่มวาระ
+  </button>
+</div>
+
+<!-- WEEK -->
+<div class="sec" id="sec-week">
+  <div class="wk-nav">
+    <h2 id="wk-lbl"></h2>
+    <div style="display:flex;gap:5px;align-items:center">
+      <button class="ab" onclick="wkPrev()">&#8249;</button>
+      <button class="ab" style="font-size:12px;width:auto;padding:0 12px;font-weight:700;color:var(--sky-dk);border-color:var(--sky);background:var(--sky-lt)" onclick="wkToday()">วันนี้</button>
+      <button class="ab" onclick="wkNext()">&#8250;</button>
+    </div>
+  </div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px">
+    <div id="wk-grid" style="display:grid;grid-template-columns:repeat(7,minmax(84px,1fr));gap:6px;min-width:588px"></div>
+  </div>
+  <div id="wk-panel"></div>
+</div>
+
+<!-- CAL + EVENTS -->
+<div class="sec active" id="sec-cal">
+  <div class="cal-box">
+    <div class="cal-nav">
+      <h2 id="cal-lbl"></h2>
+      <div class="cal-arrows"><button class="ab" onclick="calPrev()">&#8249;</button><button class="ab" onclick="calNext()">&#8250;</button></div>
+    </div>
+    <div class="cleg">
+      <span><span class="ld" style="background:#FF6B35"></span>วันนี้</span>
+      <span><span class="ld" style="background:var(--sky)"></span>เลือก</span>
+      <span><span class="ld" style="background:var(--done)"></span>เสร็จ</span>
+      <span><span class="ld" style="background:#F59E0B"></span>เลื่อน</span>
+      <span style="font-weight:700;color:var(--mint)">ว่าง</span>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+  <div class="ev-sec">
+    <div class="ev-hdr">
+      <h2 id="ev-title">วาระทั้งหมด</h2>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <span id="sel-tag"></span>
+        <button class="btn-all active-all" id="btn-all" onclick="showAll()">ทั้งหมด</button>
+      </div>
+    </div>
+    <div class="srch-row">
+      <div class="srch-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="srch-inp" type="text" id="srch" placeholder="ค้นหา..." oninput="renderEvs()">
+      </div>
+      <select class="flt-sel" id="flt-unit" onchange="renderEvs()"><option value="">กลุ่มงานทั้งหมด</option></select>
+      <select class="flt-sel" id="flt-sort" onchange="renderEvs()">
+        <option value="date">เรียง: วันที่</option>
+        <option value="unit">เรียง: กลุ่มงาน</option>
+        <option value="status">เรียง: สถานะ</option>
+      </select>
+    </div>
+    <div class="chips">
+      <button class="chip active" onclick="setChip(this,'all')">ทุกสถานะ</button>
+      <button class="chip chip-done" onclick="setChip(this,'done')">เสร็จ</button>
+      <button class="chip chip-delay" onclick="setChip(this,'delay')">เลื่อน</button>
+      <button class="chip chip-cancel" onclick="setChip(this,'cancel')">ยกเลิก</button>
+    </div>
+    <div class="ev-sum" id="ev-sum"></div>
+    <div id="ev-body"></div>
+  </div>
+</div>
+
+<!-- ADD FORM -->
+<div class="sec" id="sec-add">
+  <div class="fc">
+    <h2 id="form-title">เพิ่มวาระงานใหม่</h2>
+    <div class="fgrid">
+      <div class="fld"><label>📅 วันที่ *</label><input type="date" id="f-date"></div>
+      <div class="fld"><label>⏰ เวลา</label><input type="text" id="f-time" placeholder="09.00–12.00 น."></div>
+    </div>
+    <div class="fld"><label>📝 รายละเอียดวาระ *</label><textarea id="f-detail" placeholder="ชื่อการประชุม / กิจกรรม..."></textarea></div>
+    <div class="fld"><label>📍 สถานที่</label><input type="text" id="f-place" placeholder="ระบุสถานที่..."></div>
+    <div class="fld"><label>👤 ประธาน</label><input type="text" id="f-chair" placeholder="ระบุชื่อประธาน..."></div>
+    <div class="fld"><label>👔 การแต่งกาย</label><input type="text" id="f-dress" placeholder="ระบุการแต่งกาย..."></div>
+    <div class="fld">
+      <label>🏢 กลุ่มงาน</label>
+      <div class="urow"><select id="f-unit"></select><button class="btn-nu" onclick="toggleNU('f')">+ ใหม่</button></div>
+      <div class="nur" id="f-nur"><input class="nui" type="text" id="f-nui" placeholder="ชื่อกลุ่มงานใหม่..."><button class="btn-au" onclick="addUnit('f')">เพิ่ม</button></div>
+    </div>
+    <input type="hidden" id="f-id">
+    <div class="ff">
+      <button class="btn-cx" onclick="cancelForm()">ยกเลิก</button>
+      <button class="btn-sv" id="btn-sv-form" onclick="saveForm()">
+        <svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>บันทึกวาระ
+      </button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal" id="modal-edit">
+  <div class="mbox">
+    <h2>✏️ แก้ไขวาระงาน</h2>
+    <div class="fgrid">
+      <div class="fld"><label>📅 วันที่</label><input type="date" id="e-date"></div>
+      <div class="fld"><label>⏰ เวลา</label><input type="text" id="e-time"></div>
+    </div>
+    <div class="fld"><label>📝 รายละเอียด</label><textarea id="e-detail"></textarea></div>
+    <div class="fld"><label>📍 สถานที่</label><input type="text" id="e-place"></div>
+    <div class="fld"><label>👤 ประธาน</label><input type="text" id="e-chair"></div>
+    <div class="fld"><label>👔 การแต่งกาย</label><input type="text" id="e-dress"></div>
+    <div class="fld">
+      <label>🏢 กลุ่มงาน</label>
+      <div class="urow"><select id="e-unit"></select><button class="btn-nu" onclick="toggleNU('e')">+ ใหม่</button></div>
+      <div class="nur" id="e-nur"><input class="nui" type="text" id="e-nui" placeholder="ชื่อกลุ่มงานใหม่..."><button class="btn-au" onclick="addUnit('e')">เพิ่ม</button></div>
+    </div>
+    <input type="hidden" id="e-id">
+    <div class="mft">
+      <button class="btn-cx" onclick="closeModal()">ยกเลิก</button>
+      <button class="btn-sv" id="btn-sv-edit" onclick="saveEdit()">
+        <svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>บันทึก
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// CONFIG — ใส่ URL จาก Google Apps Script
+// ══════════════════════════════════════
+let API_URL = localStorage.getItem('waara_api_url') || 'https://script.google.com/macros/s/AKfycbzN1gvEr5yB-FSsjQVMdX3llssXzquD7WFmCtg3JmID-xYUUdQuXoHCYxV10p8sej_g/exec';
+
+const DEFAULT_DATA = [
+  {id:1,date:'2569-03-23',time:'09.00–09.30 น.',detail:'ประธานเปิดการประชุมชี้แจงแนวทางการเบิกจ่ายงบทุนสิทธิประกันสังคมของหน่วยบริการสาธารณสุข',place:'ห้องประชุมบริษัทโตโยต้า จ.อำนาจเจริญ',chair:'นพ.สุเมธ แสงอ่อน',dress:'',unit:'กลุ่มงานประกันสุขภาพ',status:'pending'},
+  {id:2,date:'2569-03-23',time:'13.00 น.เป็นต้นไป',detail:'ประชุมคณะกรรมการประเมินบุคคลเพื่อเลื่อนขึ้นแต่งตั้งดำรงตำแหน่งประเภทวิชาการ',place:'ห้องประชุมแสงจันทร์ สสจ.อจ.',chair:'',dress:'',unit:'กลุ่มงานบริหารทรัพยากรบุคคล',status:'pending'},
+  {id:3,date:'2569-03-24',time:'ทั้งวัน',detail:'สัมมนาแลกเปลี่ยนเรียนรู้การพัฒนาระบบบริการรับส่งต่อผู้ป่วย ปีงบประมาณ พ.ศ. 2568',place:'โรงแรมเชนทารา ไลฟ์ ศูนย์ราชการเขตหลักสี่ กรุงเทพมหานคร',chair:'',dress:'',unit:'กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ',status:'pending'},
+  {id:4,date:'2569-03-25',time:'ทั้งวัน',detail:'สัมมนาแลกเปลี่ยนเรียนรู้การพัฒนาระบบบริการรับส่งต่อผู้ป่วย (ต่อเนื่อง)',place:'โรงแรมเชนทารา ไลฟ์ ศูนย์ราชการ กรุงเทพมหานคร',chair:'',dress:'',unit:'กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ',status:'pending'},
+  {id:5,date:'2569-03-26',time:'13.30–16.30 น.',detail:'ประชุมติดตามการขับเคลื่อนการพัฒนาประสิทธิภาพระบบบริการสุขภาพ One Region One Province One Hospital',place:'ระบบออนไลน์',chair:'',dress:'',unit:'กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ',status:'pending'},
+  {id:6,date:'2569-03-26',time:'15.00 น.เป็นต้นไป',detail:'ประธานการประชุมคัดเลือกคนดีศรีปฐมภูมิ ระดับจังหวัด',place:'ห้องประชุมแสงจันทร์ สสจ.อจ.',chair:'นพ.สุเมธ แสงอ่อน',dress:'',unit:'กลุ่มงานบริการปฐมภูมิและสุขภาพภาคประชาชน',status:'pending'},
+  {id:7,date:'2569-03-27',time:'08.30–16.30 น.',detail:'ปฏิบัติราชการที่สำนักงานสาธารณสุขจังหวัดอำนาจเจริญ และโรงพยาบาลลืออำนาจ',place:'สสจ.อจ. และ รพ.ลืออำนาจ',chair:'',dress:'',unit:'กลุ่มงานยุทธศาสตร์และสารสนเทศสุขภาพ',status:'pending'},
+  {id:8,date:'2569-03-30',time:'09.00 น.เป็นต้นไป',detail:'ประธานการตรวจราชการและนิเทศงานกรณีปกติ เขตสุขภาพที่ 10 รอบ 1/2569',place:'สำนักงานสาธารณสุขจังหวัดยโสธร',chair:'นพ.สุเมธ แสงอ่อน',dress:'',unit:'กลุ่มงานยุทธศาสตร์และสารสนเทศสุขภาพ',status:'pending'},
+  {id:9,date:'2569-03-30',time:'09.30 น.เป็นต้นไป',detail:'ตรวจราชการและนิเทศงานกรณีปกติ เขตสุขภาพที่ 10 รอบ 1/2569',place:'โรงพยาบาลไทยเจริญ จังหวัดยโสธร',chair:'',dress:'',unit:'กลุ่มงานยุทธศาสตร์และสารสนเทศสุขภาพ',status:'pending'},
+  {id:10,date:'2569-03-30',time:'15.00 น.เป็นต้นไป',detail:'ประชุมพิจารณาค่าตอบแทนเพิ่มเติมพิเศษสำหรับแพทย์ ทันตแพทย์ และเภสัชกร',place:'ห้องประชุมคณาพันธ์ สสจ.อจ.',chair:'',dress:'',unit:'กลุ่มงานบริหารทั่วไป',status:'pending'},
+  {id:11,date:'2569-03-30',time:'15.00 น.เป็นต้นไป',detail:'ประชุมคณะกรรมการบริหารทรัพยากรบุคคล สสจ.อจ. พิจารณาการย้ายข้าราชการ',place:'ห้องประชุมคณาพันธ์ สสจ.อจ.',chair:'',dress:'',unit:'กลุ่มงานบริหารทรัพยากรบุคคล',status:'pending'},
+  {id:12,date:'2569-03-31',time:'11.00 น.เป็นต้นไป',detail:'ประชุมทีมตรวจราชการและนิเทศงานกรณีปกติ เขตสุขภาพที่ 10 รอบ 1/2569 ประเด็นระบบสุขภาพปฐมภูมิ',place:'สำนักงานสาธารณสุขจังหวัดยโสธร',chair:'',dress:'',unit:'กลุ่มงานบริการปฐมภูมิและสุขภาพภาคประชาชน',status:'pending'},
+  {id:13,date:'2569-04-01',time:'08.30 น.เป็นต้นไป',detail:'นำเสนอสรุปตรวจราชการและนิเทศงานกรณีปกติ เขตสุขภาพที่ 10 รอบ 1/2569',place:'โรงพยาบาลยโสธร จังหวัดยโสธร',chair:'',dress:'',unit:'กลุ่มงานยุทธศาสตร์และสารสนเทศสุขภาพ',status:'pending'},
+  {id:25,date:'2569-04-02',time:'10.00 น.เป็นต้นไป',detail:'ประชุม คบ. โรงพยาบาลลืออำนาจ',place:'ห้องประชุมโรงพยาบาลลืออำนาจ',chair:'นพ.สุเมธ แสงอ่อน',dress:'',unit:'กลุ่มงานบริการปฐมภูมิและสุขภาพภาคประชาชน',status:'pending'},
+  {id:14,date:'2569-04-03',time:'13.00–15.00 น.',detail:'ประชุมกับหน่วยงานภาคยุทธศาสตร์เชิงนโยบายและแนวทางวิชาการ',place:'องค์การบริหารส่วนจังหวัดอำนาจเจริญ',chair:'',dress:'',unit:'กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ',status:'pending'},
+  {id:15,date:'2569-04-04',time:'09.00–12.00 น.',detail:'ร่วมมหกรรมงาน "อีสานพลัส : บูรณาการชุมชนเข้ม เศรษฐกิจใหม่ คนอีสานอยู่ดีกินดีสุขภาพดี"',place:'มหาวิทยาลัยขอนแก่น จังหวัดขอนแก่น',chair:'',dress:'',unit:'กลุ่มงานควบคุมโรค',status:'pending'},
+  {id:16,date:'2569-04-05',time:'09.00–12.00 น.',detail:'ร่วมมหกรรมงาน "อีสานพลัส" (วันที่ 2)',place:'มหาวิทยาลัยขอนแก่น จังหวัดขอนแก่น',chair:'',dress:'',unit:'กลุ่มงานควบคุมโรค',status:'pending'},
+  {id:17,date:'2569-04-11',time:'09.30 น.เป็นต้นไป',detail:'ประชุมสรุปผลการปฏิบัติงานประจำวันช่วงเทศกาลสงกรานต์ พ.ศ. 2569',place:'ห้องประชุม POC ชั้น 4 ศาลากลางจังหวัดอำนาจเจริญ',chair:'นายเสนีย์ สัมเขียวหวาน ผู้ว่าราชการจังหวัดอำนาจเจริญ',dress:'เสื้อกั๊ก EMS',unit:'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)',status:'pending'},
+  {id:18,date:'2569-04-12',time:'09.30 น.เป็นต้นไป',detail:'ประชุมสรุปผลการปฏิบัติงานประจำวันช่วงเทศกาลสงกรานต์ พ.ศ. 2569',place:'ห้องประชุม POC ชั้น 4 ศาลากลางจังหวัดอำนาจเจริญ',chair:'นายเทพรัตน์ ดันตะยานนท์ รองผู้ว่าราชการจังหวัดอำนาจเจริญ',dress:'เสื้อกั๊ก EMS',unit:'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)',status:'pending'},
+  {id:19,date:'2569-04-13',time:'09.30 น.เป็นต้นไป',detail:'ประชุมสรุปผลการปฏิบัติงานประจำวันช่วงเทศกาลสงกรานต์ พ.ศ. 2569',place:'ห้องประชุม POC ชั้น 4 ศาลากลางจังหวัดอำนาจเจริญ',chair:'นายไพฑูรย์ พรหมสอน รองผู้ว่าราชการจังหวัดอำนาจเจริญ',dress:'เสื้อกั๊ก EMS',unit:'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)',status:'pending'},
+  {id:20,date:'2569-04-14',time:'09.30 น.เป็นต้นไป',detail:'ประชุมสรุปผลการปฏิบัติงานประจำวันช่วงเทศกาลสงกรานต์ พ.ศ. 2569',place:'ห้องประชุม POC ชั้น 4 ศาลากลางจังหวัดอำนาจเจริญ',chair:'นายพรชัย วงศ์งาม ปลัดจังหวัดอำนาจเจริญ',dress:'เสื้อกั๊ก EMS',unit:'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)',status:'pending'},
+  {id:21,date:'2569-04-15',time:'09.30 น.เป็นต้นไป',detail:'ประชุมสรุปผลการปฏิบัติงานประจำวันช่วงเทศกาลสงกรานต์ พ.ศ. 2569',place:'ห้องประชุม POC ชั้น 4 ศาลากลางจังหวัดอำนาจเจริญ',chair:'ผู้บังคับการตำรวจภูธรจังหวัดอำนาจเจริญ',dress:'เสื้อกั๊ก EMS',unit:'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)',status:'pending'},
+  {id:22,date:'2569-04-16',time:'09.30 น.เป็นต้นไป',detail:'ประชุมสรุปผลการปฏิบัติงานประจำวันช่วงเทศกาลสงกรานต์ พ.ศ. 2569',place:'ห้องประชุม POC ชั้น 4 ศาลากลางจังหวัดอำนาจเจริญ',chair:'นายธิรพุทธิ เฉลิมเกียรติสกุล นายแพทย์สาธารณสุขจังหวัดอำนาจเจริญ',dress:'เสื้อกั๊ก EMS',unit:'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)',status:'pending'},
+  {id:23,date:'2569-04-17',time:'09.30 น.เป็นต้นไป',detail:'ประชุมสรุปผลการปฏิบัติงานประจำวันช่วงเทศกาลสงกรานต์ พ.ศ. 2569',place:'ห้องประชุม POC ชั้น 4 ศาลากลางจังหวัดอำนาจเจริญ',chair:'นายเสนีย์ สัมเขียวหวาน ผู้ว่าราชการจังหวัดอำนาจเจริญ',dress:'เสื้อกั๊ก EMS',unit:'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)',status:'pending'},
+  {id:24,date:'2569-04-17',time:'13.30 น.เป็นต้นไป',detail:'ประชุมคณะกรรมการประเมินบุคคลเพื่อเลื่อนขึ้นแต่งตั้งดำรงตำแหน่ง ระดับชำนาญการ และระดับชำนาญการพิเศษ ในสำนักงานปลัดกระทรวงสาธารณสุข',place:'ห้องประชุมแสงจันทร์ สสจ.อจ.',chair:'',dress:'',unit:'กลุ่มงานบริหารทรัพยากรบุคคล',status:'pending'},
+];
+
+let DATA=[], NEXT_ID=40, EXTRA_UNITS=[];
+
+// ══ STATUS INDICATOR ══
+function setStat(state, msg) {
+  const dot=document.getElementById('sdot'), txt=document.getElementById('stxt');
+  dot.className='sdot';
+  if(state==='ok'){dot.classList.add('green');}
+  else if(state==='warn'){dot.classList.add('yellow');}
+  else if(state==='err'){dot.classList.add('red');}
+  else if(state==='loading'){dot.classList.add('spin');}
+  txt.textContent=msg;
+}
+
+// ══ TOAST ══
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+// ══ API CALLS ══
+async function apiLoad() {
+  if(!API_URL) return null;
+  const r = await fetch(`${API_URL}?action=load`, {method:'GET'});
+  const j = await r.json();
+  return j.ok ? j.data : null;
+}
+
+async function apiSave(payload) {
+  if(!API_URL) return false;
+  const url = `${API_URL}?action=save&data=${encodeURIComponent(JSON.stringify(payload))}`;
+  const r = await fetch(url, {method:'GET'});
+  const j = await r.json();
+  return j.ok;
+}
+
+// ══ LOAD DATA ══
+async function loadData(isRefresh=false) {
+  setStat('loading', isRefresh?'กำลังรีเฟรช...':'กำลังโหลดข้อมูล...');
+  let loaded = false;
+  if(API_URL) {
+    try {
+      const remote = await apiLoad();
+      if(remote) {
+        DATA = remote.data || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        NEXT_ID = remote.nextId || 30;
+        EXTRA_UNITS = remote.extraUnits || [];
+        setStat('ok', `🟢 เชื่อมต่อ Google Sheets — ${DATA.length} วาระ`);
+        updateSetupBanner(true);
+        loaded = true;
+      }
+    } catch(e) {
+      setStat('warn', '⚠️ เชื่อมต่อไม่ได้ ใช้ข้อมูลในเครื่อง');
+    }
+  }
+  if(!loaded) {
+    // Fallback: localStorage
+    try {
+      const s=localStorage.getItem('waara_local');
+      if(s){const p=JSON.parse(s);DATA=p.data||JSON.parse(JSON.stringify(DEFAULT_DATA));NEXT_ID=p.nextId||30;EXTRA_UNITS=p.extraUnits||[];}
+      else{DATA=JSON.parse(JSON.stringify(DEFAULT_DATA));NEXT_ID=30;EXTRA_UNITS=[];}
+    }catch(e){DATA=JSON.parse(JSON.stringify(DEFAULT_DATA));NEXT_ID=30;EXTRA_UNITS=[];}
+    if(!API_URL) setStat('ok', '💾 พร้อมใช้งาน');
+  }
+  document.getElementById('lov').classList.add('hide');
+  render();
+}
+
+// ══ SAVE DATA ══
+async function saveData(successMsg='✅ บันทึกแล้ว') {
+  const payload = {data:DATA, nextId:NEXT_ID, extraUnits:EXTRA_UNITS};
+  // บันทึก localStorage เสมอ (backup)
+  try { localStorage.setItem('waara_local', JSON.stringify(payload)); } catch(e){}
+  if(API_URL) {
+    setStat('loading','กำลังบันทึก...');
+    try {
+      const ok = await apiSave(payload);
+      if(ok){
+        setStat('ok',`🟢 บันทึกแล้ว ${new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.`);
+        toast(successMsg+' — ทุกคนเห็นข้อมูลนี้แล้ว');
+      } else {
+        setStat('warn','⚠️ บันทึกไม่สำเร็จ');
+        toast('⚠️ บันทึกไม่สำเร็จ');
+      }
+    } catch(e){
+      setStat('err','❌ เชื่อมต่อล้มเหลว');
+      toast('❌ บันทึก Google Sheets ไม่สำเร็จ บันทึกในเครื่องแทน');
+    }
+  } else {
+    toast('💾 บันทึกแล้ว');
+  }
+}
+
+// ══ CONNECT API ══
+function connectAPI() {
+  const url = document.getElementById('api-url-inp').value.trim();
+  if(!url || !url.startsWith('https://')) { alert('กรุณากรอก URL ที่ถูกต้อง (ขึ้นต้นด้วย https://)'); return; }
+  API_URL = url;
+  localStorage.setItem('waara_api_url', url);
+  toast('🔗 กำลังทดสอบการเชื่อมต่อ...');
+  loadData(true);
+}
+
+function updateSetupBanner(connected) {
+  const b = document.getElementById('setup-banner');
+  if(connected) {
+    b.classList.add('connected');
+    b.innerHTML=`<h3>✅ เชื่อมต่อ Google Sheets แล้ว</h3><p>ข้อมูลซิงค์กับทุกเครื่องที่เปิดไฟล์นี้ค่ะ</p><div class="url-input-row"><button onclick="disconnectAPI()" style="font-size:12px;padding:8px 14px;border-radius:9px;border:1.5px solid #EF4444;color:#EF4444;background:#fff;cursor:pointer;font-family:inherit;font-weight:700">เปลี่ยน URL</button></div>`;
+  }
+}
+
+function disconnectAPI() {
+  API_URL=''; localStorage.removeItem('waara_api_url');
+  document.getElementById('setup-banner').classList.remove('connected');
+  document.getElementById('setup-banner').innerHTML=`<h3>⚙️ ตั้งค่าการเชื่อมต่อ Google Sheets</h3><p>วาง URL จาก Google Apps Script เพื่อซิงค์ข้อมูลทุกเครื่อง:</p><div class="url-input-row"><input class="url-inp" type="text" id="api-url-inp" placeholder="วาง URL จาก Google Apps Script ที่นี่..."><button class="btn-connect" onclick="connectAPI()">🔗 เชื่อมต่อ</button></div>`;
+  setStat('warn','⚠️ ยังไม่ได้ตั้งค่า — บันทึกในเครื่องเท่านั้น');
+}
+
+// ══ UNIT CONFIG ══
+const BU=['กลุ่มงานโรคไม่ติดต่อ (กง.NCD)','กลุ่มงานประกันสุขภาพ','กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ','กลุ่มงานบริการปฐมภูมิและสุขภาพภาคประชาชน','กลุ่มงานบริหารทรัพยากรบุคคล','กลุ่มงานยุทธศาสตร์และสารสนเทศสุขภาพ','กลุ่มงานบริหารทั่วไป','กลุ่มงานควบคุมโรค','อื่น ๆ'];
+function allU(){return[...BU,...EXTRA_UNITS];}
+const US_MAP={'กลุ่มงานโรคไม่ติดต่อ (กง.NCD)':{bg:'#CFFAFE',tx:'#155E75',ac:'#0891B2'},'กลุ่มงานประกันสุขภาพ':{bg:'#E0F2FE',tx:'#0369A1',ac:'#0EA5E9'},'กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ':{bg:'#FEF3C7',tx:'#78350F',ac:'#F59E0B'},'กลุ่มงานบริการปฐมภูมิและสุขภาพภาคประชาชน':{bg:'#EDE9FE',tx:'#4C1D95',ac:'#8B5CF6'},'กลุ่มงานบริหารทรัพยากรบุคคล':{bg:'#FFEDD5',tx:'#7C2D12',ac:'#F97316'},'กลุ่มงานยุทธศาสตร์และสารสนเทศสุขภาพ':{bg:'#CCFBF1',tx:'#134E4A',ac:'#14B8A6'},'กลุ่มงานบริหารทั่วไป':{bg:'#DBEAFE',tx:'#1E3A8A',ac:'#3B82F6'},'กลุ่มงานควบคุมโรค':{bg:'#FCE7F3',tx:'#831843',ac:'#EC4899'},'อื่น ๆ':{bg:'#F1F5F9',tx:'#475569',ac:'#64748B'}};
+const EC=[{bg:'#FEF9C3',tx:'#713F12',ac:'#EAB308'},{bg:'#DCFCE7',tx:'#14532D',ac:'#22C55E'}];
+function uStyle(u){if(US_MAP[u])return US_MAP[u];const i=EXTRA_UNITS.indexOf(u);return EC[i%EC.length]||EC[0];}
+function fillUSel(id,val){document.getElementById(id).innerHTML=allU().map(u=>`<option value="${u}"${u===val?' selected':''}>${u}</option>`).join('');}
+function rebuildUF(){const s=document.getElementById('flt-unit'),c=s.value,us=[...new Set(DATA.map(d=>d.unit))].sort();s.innerHTML=`<option value="">กลุ่มงานทั้งหมด</option>`+us.map(u=>`<option value="${u}"${u===c?' selected':''}>${u}</option>`).join('');}
+function toggleNU(p){const r=document.getElementById(p+'-nur');r.classList.toggle('show');if(r.classList.contains('show'))document.getElementById(p+'-nui').focus();}
+function addUnit(p){const i=document.getElementById(p+'-nui'),n=i.value.trim();if(!n)return;if(!EXTRA_UNITS.includes(n)&&!BU.includes(n))EXTRA_UNITS.push(n);fillUSel(p+'-unit',n);i.value='';document.getElementById(p+'-nur').classList.remove('show');rebuildUF();}
+
+// ══ DATE UTILS ══
+const TM=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TMS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TDF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const TDS=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+function todTH(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Bangkok'}));return`${n.getFullYear()+543}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;}
+const TODAY=todTH();
+function jd(s){const[y,m,d]=s.split('-');return new Date(+y-543,+m-1,+d);}
+function thD(s){const[y,m,d]=s.split('-'),j=jd(s);return`วัน${TDF[j.getDay()]}ที่ ${+d} ${TMS[+m-1]} ${y}`;}
+function thSh(s){const[,m,d]=s.split('-'),j=jd(s);return`${TDS[j.getDay()]} ${+d} ${TMS[+m-1]}`;}
+function dsStr(j){return`${j.getFullYear()+543}-${String(j.getMonth()+1).padStart(2,'0')}-${String(j.getDate()).padStart(2,'0')}`;}
+function wkStart(s){const j=jd(s);j.setDate(j.getDate()-j.getDay());return dsStr(j);}
+function wkDates(s){const r=[],j=jd(s);for(let i=0;i<7;i++){const d=new Date(j);d.setDate(j.getDate()+i);r.push(dsStr(d));}return r;}
+
+// ══ STATUS ══
+function eff(e){if(e.status==='delay'||e.status==='cancel')return e.status;if(e.date<TODAY||e.status==='done')return'done';return'pending';}
+function stBdg(s){const m={pending:{cls:'st-p',dot:'#0EA5E9',lbl:'กำลังดำเนินการ'},done:{cls:'st-d',dot:'#10B981',lbl:'เสร็จแล้ว'},delay:{cls:'st-l',dot:'#F59E0B',lbl:'เลื่อน'},cancel:{cls:'st-c',dot:'#EF4444',lbl:'ยกเลิก'}};const t=m[s]||m.pending;return`<span class="stbdg ${t.cls}"><span class="sdtdot" style="background:${t.dot}"></span>${t.lbl}</span>`;}
+
+async function setSt(id,s){const i=DATA.findIndex(d=>d.id===id);if(i<0)return;DATA[i].status=DATA[i].status===s?'pending':s;await saveData('✅ อัปเดตสถานะแล้ว');render();if(WKS)renderWkPanel(WKS);}
+async function delItem(id){if(!confirm('ยืนยันการลบวาระนี้?'))return;DATA=DATA.filter(d=>d.id!==id);await saveData('🗑 ลบวาระแล้ว');render();if(WKS)renderWkPanel(WKS);}
+
+// ══ CARD ══
+function cardH(e){
+  const u=uStyle(e.unit),s=eff(e);
+  const ac=s==='done'?'#10B981':s==='cancel'?'#EF4444':s==='delay'?'#F59E0B':u.ac;
+  const su=e.unit.replace('กลุ่มงาน','กง.').replace(' (กง.NCD)','');
+  const ok=e.date<=TODAY;
+  return`<div class="evc st-${s}">
+    <div class="ea" style="background:${ac}"></div>
+    <div class="eb">
+      <div class="et">
+        <div class="etit">${e.detail}</div>
+        <div class="er">
+          <span class="ubdg" style="background:${u.bg};color:${u.tx}">${su}</span>
+          <span class="tbdg">⏰ ${e.time}</span>
+        </div>
+      </div>
+      ${stBdg(s)}
+      <div class="mrows">
+        ${e.place?`<div class="mrow"><span>📍</span><span>${e.place}</span></div>`:''}
+        ${e.chair?`<div class="mrow"><span>👤</span><span>ประธาน: ${e.chair}</span></div>`:''}
+        ${e.dress?`<div class="mrow"><span>👔</span><span>การแต่งกาย: ${e.dress}</span></div>`:''}
+      </div>
+      <div class="acts">
+        <button class="b b-done${s==='done'?' act':''}" ${ok?'':'disabled'} onclick="setSt(${e.id},'done')">✔ เสร็จ</button>
+        <button class="b b-delay${s==='delay'?' act':''}" onclick="setSt(${e.id},'delay')">⏸ เลื่อน</button>
+        <button class="b b-cancel${s==='cancel'?' act':''}" onclick="setSt(${e.id},'cancel')">✕ ยกเลิก</button>
+        ${!ok?`<span class="hint">ยังไม่ถึงวันนัด</span>`:''}
+        <button class="b" style="margin-left:auto" onclick="openEdit(${e.id})">✏️ แก้ไข</button>
+        <button class="b b-del" onclick="delItem(${e.id})">🗑 ลบ</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══ STATS ══
+function renderStats(){
+  const done=DATA.filter(d=>eff(d)==='done').length,delay=DATA.filter(d=>eff(d)==='delay').length,cancel=DATA.filter(d=>eff(d)==='cancel').length;
+  document.getElementById('stats').innerHTML=`
+    <div class="sc sc-sky"><div class="v">${DATA.length}</div><div class="l">วาระทั้งหมด</div></div>
+    <div class="sc sc-done"><div class="v">${done}</div><div class="l">เสร็จแล้ว</div></div>
+    <div class="sc sc-delay"><div class="v">${delay}</div><div class="l">เลื่อน</div></div>
+    <div class="sc sc-cancel"><div class="v">${cancel}</div><div class="l">ยกเลิก</div></div>`;
+}
+
+// ══ WEEK ══
+let WKB=wkStart(TODAY),WKS=null;
+function renderWeek(){
+  const dates=wkDates(WKB);const[,m1]=dates[0].split('-');const[y2,m2]=dates[6].split('-');
+  document.getElementById('wk-lbl').textContent=m1===m2?`${TM[+m1-1]} พ.ศ. ${y2}`:`${TMS[+m1-1]}–${TMS[+m2-1]} พ.ศ. ${y2}`;
+  document.getElementById('wk-grid').innerHTML=dates.map(d=>{
+    const evs=DATA.filter(e=>e.date===d).sort((a,b)=>a.time.localeCompare(b.time));
+    const isTd=d===TODAY,sh=evs.slice(0,3),ext=evs.length-3;
+    const[,m,dy]=d.split('-');
+    return`<div style="border-radius:11px;overflow:hidden;border:1.5px solid ${isTd?'#FF6B35':'#E2E8F0'};background:#fff;min-height:100px${isTd?';box-shadow:0 0 0 2px rgba(255,107,53,.15)':''}">
+      <div style="padding:6px 7px 5px;text-align:center;border-bottom:1px solid #F1F5F9;background:${isTd?'#FF6B35':'#F8FAFC'}">
+        <div style="font-size:10px;font-weight:700;color:${isTd?'rgba(255,255,255,.8)':'var(--slate)'}">${TDS[jd(d).getDay()]}</div>
+        <div style="font-size:16px;font-weight:700;color:${isTd?'#fff':'var(--slate-dk)'};line-height:1.1">${+dy}</div>
+        <div style="font-size:10px;color:${isTd?'rgba(255,255,255,.7)':'var(--slate)'}">${TMS[+m-1]}</div>
+      </div>
+      <div style="padding:4px">
+        ${sh.map(e=>{const u=uStyle(e.unit),s=eff(e),ac=s==='done'?'#10B981':s==='cancel'?'#EF4444':s==='delay'?'#F59E0B':u.ac;return`<div onclick="wkSel('${d}')" style="border-radius:6px;padding:3px 5px;margin-bottom:2px;background:${u.bg};border-left:3px solid ${ac};cursor:pointer"><div style="font-size:9px;font-weight:700;color:${u.tx};overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${e.detail}</div><div style="font-size:8px;opacity:.7;color:${u.tx}">${e.time}</div></div>`;}).join('')}
+        ${ext>0?`<div onclick="wkSel('${d}')" style="font-size:9px;background:var(--sky-lt);color:var(--sky-dk);border-radius:4px;padding:2px 5px;text-align:center;cursor:pointer;font-weight:700">+${ext}</div>`:''}
+        ${evs.length===0?`<div style="padding:8px 4px;text-align:center;font-size:11px;font-weight:700;color:var(--mint)">ว่าง</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  WKS?renderWkPanel(WKS):document.getElementById('wk-panel').innerHTML='';
+}
+function wkSel(d){WKS=WKS===d?null:d;renderWkPanel(WKS);}
+function renderWkPanel(d){
+  const el=document.getElementById('wk-panel');if(!d){el.innerHTML='';return;}
+  const evs=DATA.filter(e=>e.date===d).sort((a,b)=>a.time.localeCompare(b.time)),isTd=d===TODAY;
+  el.innerHTML=`<div style="background:#fff;border-radius:14px;border:1.5px solid #E2E8F0;padding:14px;margin-top:12px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <span style="font-size:14px;font-weight:700;color:${isTd?'#FF6B35':'var(--slate-dk)'}">${thD(d)}</span>
+      ${isTd?`<span style="background:#FF6B35;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px">วันนี้</span>`:evs.length?`<span style="background:var(--sky-lt);color:var(--sky-dk);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px">${evs.length} วาระ</span>`:`<span style="background:var(--mint-lt);color:var(--mint-dk);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px">ว่าง</span>`}
+      <button onclick="WKS=null;document.getElementById('wk-panel').innerHTML=''" style="margin-left:auto;background:#F1F5F9;border:none;border-radius:9px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:700">✕ ปิด</button>
+    </div>
+    ${evs.length?evs.map(e=>cardH(e)).join(''):`<div class="emp"><div class="emp-icon">📭</div><p>ไม่มีวาระในวันนี้</p></div>`}
+  </div>`;
+}
+function wkPrev(){const j=jd(WKB);j.setDate(j.getDate()-7);WKB=dsStr(j);WKS=null;renderWeek();}
+function wkNext(){const j=jd(WKB);j.setDate(j.getDate()+7);WKB=dsStr(j);WKS=null;renderWeek();}
+function wkToday(){WKB=wkStart(TODAY);WKS=TODAY;renderWeek();}
+
+// ══ CALENDAR ══
+let CY=2569,CM=4,CS=null,CF='all';
+function renderCal(){
+  const[ty,tm,td]=TODAY.split('-');
+  document.getElementById('cal-lbl').innerHTML=`${TM[CM-1]} พ.ศ. ${CY}${+ty===CY&&+tm===CM?` <span style="font-size:12px;color:#FF6B35;font-weight:700">วันนี้ ${+td} ${TMS[+tm-1]}</span>`:''}`;
+  const jY=CY-543,fd=new Date(jY,CM-1,1).getDay(),dim=new Date(jY,CM,0).getDate(),pd=new Date(jY,CM-1,0).getDate();
+  const tc=Math.ceil((fd+dim)/7)*7;
+  let h=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<tc;i++){
+    let d,m=CM,y=CY,ot=false;
+    if(i<fd){d=pd-(fd-1-i);m=CM-1<1?12:CM-1;y=m===12?CY-1:CY;ot=true;}
+    else if(i>=fd+dim){d=i-fd-dim+1;m=CM+1>12?1:CM+1;y=m===1?CY+1:CY;ot=true;}
+    else d=i-fd+1;
+    const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs=DATA.filter(x=>x.date===ds);
+    const isTd=ds===TODAY,isSel=ds===CS,isFree=!ot&&evs.length===0;
+    const dots=evs.slice(0,4).map(e=>{const s=eff(e);const sc={done:'#10B981',delay:'#F59E0B',cancel:'#EF4444',pending:uStyle(e.unit).ac};return`<div class="dot" style="background:${isTd?'rgba(255,255,255,.85)':sc[s]}"></div>`;}).join('');
+    h+=`<div class="${['cd',ot?'oth':'',isTd?'td':'',isSel?'sel':''].filter(Boolean).join(' ')}" onclick="selD('${ds}')"><div class="dn">${d}</div>${evs.length?`<div class="dots">${dots}</div>`:''}${isFree?`<span class="fl">ว่าง</span>`:''}</div>`;
+  }
+  document.getElementById('cgrid').innerHTML=h;
+}
+function selD(d){CS=d;const[y,m]=d.split('-');if(+y!==CY||+m!==CM){CY=+y;CM=+m;}renderCal();document.getElementById('btn-all').classList.remove('active-all');renderEvs();}
+function showAll(){CS=null;document.getElementById('btn-all').classList.add('active-all');renderCal();renderEvs();}
+function calPrev(){CM--;if(CM<1){CM=12;CY--;}renderCal();}
+function calNext(){CM++;if(CM>12){CM=1;CY++;}renderCal();}
+function setChip(el,v){CF=v;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderEvs();}
+
+// ══ EVENTS ══
+function renderEvs(){
+  const q=(document.getElementById('srch').value||'').toLowerCase();
+  const sort=document.getElementById('flt-sort').value;
+  const uf=document.getElementById('flt-unit').value;
+  let rows=CS?DATA.filter(d=>d.date===CS):[...DATA];
+  if(uf)rows=rows.filter(d=>d.unit===uf);
+  if(CF==='done')rows=rows.filter(d=>eff(d)==='done');
+  else if(CF==='delay')rows=rows.filter(d=>eff(d)==='delay');
+  else if(CF==='cancel')rows=rows.filter(d=>eff(d)==='cancel');
+  if(q)rows=rows.filter(e=>[e.detail,e.place,e.chair,e.unit].join(' ').toLowerCase().includes(q));
+  const so={pending:0,delay:1,cancel:2,done:3};
+  if(sort==='status')rows.sort((a,b)=>so[eff(a)]-so[eff(b)]||a.date.localeCompare(b.date));
+  else if(sort==='unit')rows.sort((a,b)=>a.unit.localeCompare(b.unit)||a.date.localeCompare(b.date));
+  else rows.sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  const isTd=CS===TODAY;
+  document.getElementById('ev-title').textContent=CS?thD(CS):'วาระทั้งหมด';
+  const tag=document.getElementById('sel-tag');
+  tag.innerHTML=CS?`<span class="sel-tag${isTd?' today':''}">${isTd?'วันนี้ — ':''} ${rows.length} วาระ</span>`:'';
+  document.getElementById('btn-all').classList.toggle('active-all',!CS);
+  document.getElementById('ev-sum').innerHTML=`แสดง <span class="ev-cnt">${rows.length}</span> วาระ`;
+  if(!rows.length){document.getElementById('ev-body').innerHTML=`<div class="emp"><div class="emp-icon">📭</div><p>${CS?'ไม่มีวาระในวันที่เลือก':'ไม่พบวาระ'}</p></div>`;return;}
+  const bd={};rows.forEach(e=>{(bd[e.date]=bd[e.date]||[]).push(e);});
+  document.getElementById('ev-body').innerHTML=Object.keys(bd).sort().map(d=>{
+    const evs=bd[d],isTd2=d===TODAY;
+    return`<div class="dg">
+      <div class="dg-hdr">
+        <div class="dg-dot" style="background:${isTd2?'#FF6B35':'#0EA5E9'}"></div>
+        <span class="dg-txt${isTd2?' today-txt':''}">${thD(d)}</span>
+        <span class="dg-cnt">${evs.length} วาระ</span>
+        <div class="dg-line"></div>
+      </div>
+      <div style="padding-left:9px;border-left:2px solid #E0F2FE">${evs.map(e=>cardH(e)).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+// ══ TABS ══
+function sw(t,el){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');document.getElementById('sec-'+t).classList.add('active');
+  if(t==='week')renderWeek();
+  if(t==='cal'){rebuildUF();renderCal();renderEvs();}
+  if(t==='add'){fillUSel('f-unit',BU[0]);document.getElementById('f-id').value='';document.getElementById('form-title').textContent='เพิ่มวาระงานใหม่';['f-date','f-time','f-detail','f-place','f-chair','f-dress'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-nur').classList.remove('show');}
+}
+function cancelForm(){sw('cal',document.getElementById('tab-cal'));}
+
+// ══ SAVE FORM ══
+async function saveForm(){
+  const d={date:document.getElementById('f-date').value,time:document.getElementById('f-time').value,detail:document.getElementById('f-detail').value.trim(),place:document.getElementById('f-place').value.trim(),chair:document.getElementById('f-chair').value.trim(),dress:document.getElementById('f-dress').value.trim(),unit:document.getElementById('f-unit').value,status:'pending'};
+  if(!d.date||!d.detail){alert('กรุณากรอกวันที่และรายละเอียด');return;}
+  const btn=document.getElementById('btn-sv-form');btn.disabled=true;btn.textContent='กำลังบันทึก...';
+  const eid=document.getElementById('f-id').value;
+  if(eid){const i=DATA.findIndex(r=>r.id==eid);if(i>=0)DATA[i]={...DATA[i],...d,status:DATA[i].status};}
+  else{DATA.push({id:NEXT_ID++,...d});}
+  await saveData('✅ เพิ่มวาระแล้ว');
+  btn.disabled=false;btn.innerHTML='<svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>บันทึกวาระ';
+  CS=d.date;const[y,m]=d.date.split('-');CY=+y;CM=+m;
+  sw('cal',document.getElementById('tab-cal'));render();
+}
+
+// ══ EDIT MODAL ══
+function openEdit(id){
+  const r=DATA.find(d=>d.id===id);if(!r)return;
+  fillUSel('e-unit',r.unit);
+  ['e-date','e-time','e-detail','e-place','e-chair','e-dress'].forEach(k=>{document.getElementById(k).value=r[k.replace('e-','')]||'';});
+  document.getElementById('e-date').value=r.date;document.getElementById('e-time').value=r.time;document.getElementById('e-detail').value=r.detail;document.getElementById('e-place').value=r.place||'';document.getElementById('e-chair').value=r.chair||'';document.getElementById('e-dress').value=r.dress||'';
+  document.getElementById('e-id').value=id;document.getElementById('e-nur').classList.remove('show');
+  document.getElementById('modal-edit').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-edit').classList.remove('open');}
+async function saveEdit(){
+  const id=+document.getElementById('e-id').value;
+  const d={date:document.getElementById('e-date').value,time:document.getElementById('e-time').value,detail:document.getElementById('e-detail').value.trim(),place:document.getElementById('e-place').value.trim(),chair:document.getElementById('e-chair').value.trim(),dress:document.getElementById('e-dress').value.trim(),unit:document.getElementById('e-unit').value};
+  if(!d.date||!d.detail){alert('กรุณากรอกข้อมูล');return;}
+  const btn=document.getElementById('btn-sv-edit');btn.disabled=true;btn.textContent='กำลังบันทึก...';
+  const i=DATA.findIndex(r=>r.id===id);if(i>=0)DATA[i]={...DATA[i],...d};
+  await saveData('✅ แก้ไขวาระแล้ว');
+  btn.disabled=false;btn.innerHTML='<svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>บันทึก';
+  CS=d.date;const[y,m]=d.date.split('-');CY=+y;CM=+m;closeModal();render();
+}
+
+// ══ RENDER ══
+function render(){renderStats();rebuildUF();renderCal();renderEvs();if(document.getElementById('sec-week').classList.contains('active'))renderWeek();}
+
+// ══ AUTO REFRESH ทุก 60 วินาที ══
+setInterval(()=>{if(API_URL)loadData(true);},60000);
+
+// ══ INIT ══
+if(API_URL){document.getElementById('api-url-inp')&&(document.getElementById('api-url-inp').value=API_URL);updateSetupBanner(false);}
+loadData();
+</script>
+</body>
+</html>
